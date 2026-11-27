@@ -14,12 +14,16 @@
 .cs-phone{position:absolute;right:3%;top:8%;width:37%;aspect-ratio:9/17;background:var(--ink);border-radius:5.5cqi;padding:1.3cqi;box-shadow:0 30px 50px -24px rgba(23,24,23,.45)}
 .cs-screen{position:relative;height:100%;border-radius:4.3cqi;overflow:hidden;color:#fff;background:radial-gradient(120% 75% at 30% 22%,#59654e 0%,#2a2e26 55%,#171817 100%)}
 .cs-chip{position:absolute;top:3cqi;right:3cqi;font-size:max(9px,1.9cqi);line-height:1.5;padding:.3cqi 1.5cqi;border-radius:10cqi;background:rgba(255,255,255,.16)}
-.cs-play{position:absolute;left:50%;top:38%;translate:-50% -50%;width:9.5cqi;height:9.5cqi;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center}
-.cs-play svg{width:44%;fill:#fff;margin-left:6%}
-.cs-caption{position:absolute;left:3cqi;right:2cqi;bottom:8.5cqi;display:flex;flex-direction:column;align-items:flex-start;gap:.8cqi;font-size:max(10px,2.5cqi);font-weight:600;line-height:1.25;letter-spacing:-.01em}
-.cs-caption span{background:#fff;color:var(--ink);padding:.5cqi 1.2cqi;border-radius:.8cqi}
+.cs-screen>*{z-index:1}
+.cs-screen::before{content:"";position:absolute;inset:-30%;background:radial-gradient(38% 30% at 50% 45%,rgba(140,150,128,.4),transparent 70%)}
+.cs-play{position:absolute;left:50%;top:40%;translate:-50% -50%;width:9cqi;height:9cqi;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.07);opacity:.6}
+.cs-play svg{width:46%;fill:rgba(255,255,255,.9)}
+.cs-caption{position:absolute;left:2.5cqi;right:2.5cqi;bottom:8cqi;margin:0;height:9cqi}
+.cap{position:absolute;left:0;right:0;bottom:0;text-align:center;font-size:max(10px,3.1cqi);font-weight:700;line-height:1.2;letter-spacing:-.015em;color:#fff;text-shadow:0 .3cqi 1.2cqi rgba(0,0,0,.45)}
+.cap em{font-style:normal;color:#cfd8c2}
+.c1,.c2{opacity:0}
 .cs-progress{position:absolute;left:3cqi;right:3cqi;bottom:4.2cqi;height:.6cqi;border-radius:1cqi;background:rgba(255,255,255,.25)}
-.cs-progress i{display:block;height:100%;width:42%;border-radius:inherit;background:#fff}
+.cs-progress i{display:block;height:100%;width:58%;border-radius:inherit;background:#fff}
 .cs-post{left:5%;bottom:3%;width:58%;padding:3.2cqi;z-index:1}
 .cs-author{display:flex;align-items:center;gap:2cqi;margin-bottom:2.2cqi}
 .cs-avatar{width:6.4cqi;height:6.4cqi;border-radius:50%;background:linear-gradient(135deg,#8c9680,#56644b);flex:none}
@@ -29,18 +33,31 @@
 .cs-actions{display:flex;gap:4cqi;padding-top:2cqi;border-top:1px solid var(--line);font-size:max(9px,2cqi);line-height:1.4;color:var(--muted);font-weight:500}
 .sample-note{white-space:nowrap}
 
-/* One play-through on load: headline, highlight, video, then the post. */
+/* Plays once when scrolled into view: js/main.js adds .will-play, then .is-playing.
+   The headline lands, the key phrase is marked, then the video plays: the play button is
+   pressed and settles back, captions arrive word by word in three beats, the post goes up and the rep sends it.
+   Base styles are the final frame, so reduced motion shows the finished composition. */
 @keyframes cs-rise{from{opacity:0;translate:0 4cqi}}
 @keyframes cs-mark{from{background-size:0 55%}}
-@keyframes cs-pop{from{opacity:0;translate:0 1cqi}}
 @keyframes cs-fill{from{width:0}}
-.cs-news{animation:cs-rise .7s cubic-bezier(.22,.68,0,1) .2s both}
-.cs-headline mark{animation:cs-mark .5s ease-out 1s both}
-.cs-phone{animation:cs-rise .8s cubic-bezier(.22,.68,0,1) 1.5s both}
-.cs-caption span{animation:cs-pop .4s cubic-bezier(.22,.68,0,1) 2.3s both}
-.cs-caption span+span{animation-delay:2.6s}
-.cs-progress i{animation:cs-fill 2.4s linear 2.3s both}
-.cs-post{animation:cs-rise .8s cubic-bezier(.22,.68,0,1) 3s both}
-@media(max-width:650px){.cs-inner{aspect-ratio:600/560}.cs-news{width:58%}.cs-post{width:57%;left:0}.cs-caption{font-size:2.5cqi;white-space:nowrap}.hero-visual figcaption{margin-top:14px}}
-/* Tablets: stack the hero so the scene gets room instead of a cramped second column. */
-@media(min-width:651px) and (max-width:900px){.hero{grid-template-columns:1fr;min-height:0;row-gap:12px}.hero-description{max-width:520px}.hero-visual{max-width:560px}}
+@keyframes cs-press{0%{opacity:1;scale:1}45%{opacity:1;scale:.86}}
+@keyframes cs-word{from{opacity:0;translate:0 .9cqi}}
+@keyframes cs-beat{0%,85%{opacity:1}100%{opacity:0}}
+@keyframes cs-drift{from{translate:-14% -12%}}
+@keyframes cs-send{0%,100%{background:transparent;color:var(--muted)}25%,75%{background:var(--ink);color:#fff}}
+.cs-actions .cs-send{padding-inline:1.2cqi;margin-inline:-1.2cqi;border-radius:10cqi}
+.content-scene.will-play:not(.is-playing) :is(.cs-news,.cs-phone,.cs-post){opacity:0}
+.content-scene.is-playing .cs-news{animation:cs-rise .8s cubic-bezier(.22,.68,0,1) .1s both}
+.content-scene.is-playing .cs-headline mark{animation:cs-mark .6s ease-out .9s both}
+.content-scene.is-playing .cs-phone{animation:cs-rise .9s cubic-bezier(.22,.68,0,1) 1.4s both}
+.content-scene.is-playing .cs-screen::before{animation:cs-drift 6s ease-in-out 2.2s both}
+.content-scene.is-playing .cs-play{animation:cs-press .7s ease 2.3s both}
+.content-scene.is-playing .c1{animation:cs-beat 1.45s linear 2.9s both}
+.content-scene.is-playing .c2{animation:cs-beat 1.45s linear 4.35s both}
+.content-scene.is-playing .c1>span{animation:cs-word .28s ease calc(2.9s + var(--n)*.13s) both}
+.content-scene.is-playing .c2>span{animation:cs-word .28s ease calc(4.35s + var(--n)*.13s) both}
+.content-scene.is-playing .c3>span{animation:cs-word .28s ease calc(5.8s + var(--n)*.13s) both}
+.content-scene.is-playing .cs-progress i{animation:cs-fill 4.2s linear 2.3s both}
+.content-scene.is-playing .cs-post{animation:cs-rise .9s cubic-bezier(.22,.68,0,1) 3.8s both}
+.content-scene.is-playing .cs-send{animation:cs-send 1.3s ease 6.6s both}
+@media(max-width:650px){.cs-inner{aspect-ratio:600/560}.cs-news{width:58%}.cs-post{width:57%;left:0}}

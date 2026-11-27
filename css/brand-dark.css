@@ -1,0 +1,87 @@
+/* Brand pass: a dark, type-only opening, an abstract signal field and quieter chrome.
+   Same colours and Inter throughout. The page opens dark, keeps a light middle and closes dark.
+   Every animated element's base style is its finished state, so reduced motion and
+   no-JS visitors see the complete composition. */
+
+/* Header turns ink while the dark opening sits beneath it (js/main.js toggles .is-dark). */
+.site-header{transition:background-color .3s,border-color .3s}
+.site-header.is-dark{background:var(--ink);border-color:rgba(255,255,255,.06)}
+.site-header.is-dark .wordmark,.site-header.is-dark .header-cta{color:var(--paper)}
+.site-header.is-dark :focus-visible{outline-color:var(--paper)}
+
+.dark-open{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-color:var(--ink);color:var(--paper)}
+.dark-open :focus-visible{outline-color:var(--paper)}
+.dark-open .muted{color:var(--sage)}
+
+/* Hero: type only, large and light. */
+.dark-open .hero{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;min-height:calc(100svh - 92px);padding-top:clamp(40px,7vh,96px);padding-bottom:0;row-gap:0;column-gap:0;align-items:stretch}
+.dark-open .hero-copy{align-self:center;padding-bottom:clamp(40px,6vh,72px)}
+.dark-open .hero h1{font-size:clamp(48px,9.4vw,160px);font-weight:330;letter-spacing:-.058em;line-height:.96;margin-bottom:clamp(36px,5vw,72px)}
+.dark-open .hero h1>.headline-visible{color:var(--paper)}
+.dark-open .rotating-word{line-height:1}
+.dark-open .word-window{padding-bottom:.14em;margin-bottom:-.14em}
+.hl{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
+.hl>span:not(.word-window){display:inline-block}
+.hero-lede{display:flex;align-items:flex-end;justify-content:space-between;gap:32px 40px;flex-wrap:wrap}
+.dark-open .hero-description{font-size:clamp(17px,1.35vw,20px);line-height:1.6;color:#b4b8ae;max-width:440px;margin:0}
+.button-light{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.button-light:hover{background:#fff}
+.dark-open .hero-bottom{margin-top:0;padding-block:16px;border-top:1px solid rgba(255,255,255,.1);color:#8f9389;align-items:center;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.hero-controls{display:flex;align-items:center;gap:10px}
+.motion-toggle.icon-only,.dark-open .hero-bottom a.scroll-cue{width:44px;height:44px;min-height:44px;max-width:none;padding:0;gap:0;display:grid;place-items:center;border:1px solid rgba(255,255,255,.16);border-radius:50%;color:#c9ccc4;transition:border-color .2s,color .2s}
+.motion-toggle.icon-only:hover,.dark-open .hero-bottom a.scroll-cue:hover{border-color:rgba(255,255,255,.42);color:var(--paper)}
+.motion-toggle.icon-only:disabled{opacity:.45}
+
+/* Entrance: the headline rises line by line out of its own mask. */
+@keyframes hl-rise{from{translate:0 108%}}
+@keyframes lede-in{from{opacity:0;translate:0 12px}}
+@media(prefers-reduced-motion:no-preference){
+  .hl>span{animation:hl-rise 1.1s cubic-bezier(.16,.84,.2,1) both}
+  .hl-2>span{animation-delay:.09s}
+  .hl-3>span{animation-delay:.18s}
+  .dark-open .hero-lede{animation:lede-in .9s ease .55s both}
+  .dark-open .hero-bottom{animation:lede-in .9s ease .75s both}
+}
+
+/* Signal field: an abstract cause-and-effect loop drawn by js/signal-field.js. */
+.signal-section{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(48px,7vw,120px);align-items:center;padding-block:clamp(96px,12vw,190px)}
+.signal-head h2{color:var(--paper);margin-bottom:26px}
+.signal-head p{font-size:17px;line-height:1.7;color:#a5a99f;max-width:380px;margin:0}
+.field-figure{margin:0;min-width:0}
+.signal-field{position:relative;width:100%;aspect-ratio:1/.86}
+.signal-field canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.field-figure figcaption{display:flex;justify-content:flex-end;margin-top:10px}
+.field-toggle.icon-only{width:44px;height:44px;padding:0;display:grid;place-items:center;background:none;border:1px solid rgba(255,255,255,.16);border-radius:50%;color:#c9ccc4;transition:border-color .2s,color .2s}
+.field-toggle.icon-only:hover{border-color:rgba(255,255,255,.42);color:var(--paper)}
+.field-toggle.icon-only:disabled{opacity:.45}
+.field-toggle svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1}
+.field-toggle[aria-pressed="true"] svg{fill:currentColor}
+
+/* Product scene gets its own section, larger than it was in the hero. */
+.scene-section{padding-block:clamp(96px,12vw,190px)}
+.scene-grid{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(48px,7vw,120px);align-items:center}
+.scene-copy h2{margin-bottom:26px}
+.scene-copy p{font-size:17px;line-height:1.7;color:var(--muted);max-width:360px;margin:0}
+.scene-visual{margin:0;width:100%;max-width:660px;justify-self:end;min-width:0}
+.scene-visual figcaption{margin-top:16px;font-size:12px;line-height:1.5;color:var(--muted);text-align:right}
+
+/* More air, and one confident line under the timeline. */
+.approach-section{margin-top:0;padding-block:clamp(96px,12vw,180px)}
+.reach-section{padding-block:clamp(110px,13vw,200px)}
+.tl-close{margin:clamp(56px,7vw,96px) 0 0;max-width:900px;font-size:clamp(26px,2.6vw,40px);font-weight:420;letter-spacing:-.04em;line-height:1.2}
+
+@media(max-width:900px){
+  .signal-section,.scene-grid{grid-template-columns:1fr;gap:44px}
+  .scene-visual{justify-self:start;max-width:560px}
+}
+@media(max-width:650px){
+  .dark-open .hero{min-height:calc(100svh - 74px);padding-top:32px}
+  .hero-lede{flex-direction:column;align-items:flex-start}
+  .dark-open .hero-bottom{letter-spacing:.04em;gap:16px}
+  .signal-field{aspect-ratio:1/1}
+  .signal-head p,.scene-copy p{font-size:16px}
+}
+.site-header .wordmark,.site-header .header-cta{transition:color .3s}
+.tl-close{text-wrap:balance}
+/* Smallest phones: keep footer text at 12px and its links at 44px tall. */
+@media(max-width:360px){.site-footer .footer-meta{font-size:12px}.site-footer a:not(.wordmark){padding-block:13px}}
